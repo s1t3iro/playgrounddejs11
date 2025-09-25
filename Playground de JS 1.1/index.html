@@ -1,0 +1,105 @@
+<!DOCTYPE HTML>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title> Playground JS</title>
+        <style>
+            body{
+                font-family: Arial,sans-serif;
+                background: #1e1e1e;
+                color: #fff;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem;
+            }
+
+            textarea{
+                width:80%;
+                height: 200px;
+                background: #2e2e2e;
+                color:#0f0;
+                border:none;
+                padding: 10px;
+                font-family: monospace;
+                font-size: 14px;
+                resize:none;
+                border-radius: 6px;
+            }
+
+            button{
+                margin-top: 10px;
+                padding: 10px 20px;
+                background:#ff7a00;
+                border: none;
+                border-radius: 6px;
+                cursor:pointer;
+                font-weight: bold;
+            }
+
+            pre{
+                width:80%;
+                background: #111;
+                color:#0f0;
+                padding: 10px;
+                border-radius: 6px;
+                margin-top: 1rem;
+                font-family: monospace;
+                font-size:14px;
+                white-space: pre-wrap;
+            }
+            </style>
+            </head>
+            <body>
+                <h1>Playground de JavaScript</h1>
+                <p>Digite seu código JS abaixo e clique em "Executar:"</p>
+                <textarea id="codigo">//Exemplo: let x = 5+3; console.log(x);</textarea>
+                <button onclick="executar()">Executar</button>
+                <button onclick="mostrarHora()">Mostrar hora</button>
+                <button onclick="limparSaida()">Limpar saída</button>
+
+                <p>Digite algo:</p>
+                <input type="text" id="campoTexto" onchange="mostrarTexto(this.value)" placeholder="Escreva algo...">
+                <pre id="saida"></pre>
+                
+                <script>
+                    //Função principal: executa o código digitado
+                    function executar(){
+                        const codigo = document.getElementById("codigo").value;
+                        const saida = document.getElementById("saida");
+                        saida.textContent="";
+                        try{
+                            const resultado = eval(codigo);
+                            if(resultado !== undefined){
+                                saida.textContent += resultado + "\n"
+                            } }
+                            catch (e){
+                                saida.textContent="Erro: "+ e.message;
+                            }
+                            console.log=function(mensagem){
+                                saida.textContent += mensagem+ "\n";
+                            };
+                        }
+
+                        //Função extra 1: mostra hora atual
+                        function mostrarHora(){
+                            const saida = document.getElementById("saida");
+                            saida.textContent+="Hora atual: "+ new Date().toLocaleTimeString() + "\n";
+                        }
+
+                        //Função extra 2: Limpar a saída
+                        function limparSaida(){
+                            document.getElementById("saida").textContent = "";
+                          
+                        }
+
+                        //Função extra 3: Mostra texto do input(evento onChange)
+
+                        function mostrarTexto(valor){
+                            const saida= document.getElementById("saida");
+                            saida.textContent += "Você digitou:" + valor +"\n"
+                        }
+                    
+                    </script>
+            </body>
+</html>
